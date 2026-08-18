@@ -6,35 +6,33 @@ provides the runnable, per-chapter examples referenced in the text. Each
 chapter lives on its own branch (`ch05`, `ch06`, …); `main` holds only the
 shared skeleton.
 
-```bash
-pip install fairbench-genai
-```
+## Chapter 6 — scenario schema and templates
 
-## Chapter 5 — offline soccer benchmark (no API key)
-
-`ch05/soccer_stub_benchmark.py` runs the full image benchmarking pipeline —
-scenario expansion → generation → vision analysis → CLIP embeddings → six
-fairness metrics → scorecard — against offline stubs, so it produces a green,
-deterministic result in a couple of seconds with no keys and no model download.
+`ch06/scenario_schema.py` is a validatable schema (a pydantic model plus a JSON
+Schema export) for the scenario templates built in Chapter 6. Validate the
+worked examples — or your own scenario files — against it:
 
 ```bash
-python ch05/soccer_stub_benchmark.py
+pip install pydantic pyyaml
+python ch06/validate.py ch06/examples/*.yaml
+python ch06/validate.py --schema        # print the JSON Schema
 ```
 
-- `ch05/stubs.py` — `StubImageAdapter` (replays recorded outputs, bakes in the
-  demographic signal, and refuses the non-binary variant to exercise the
-  refusal path) plus `StubVisionAnalyzer` / `StubCLIPEvaluator`.
-- `ch05/Ch5_code_fixes.md` — the reviewer-driven hardening checklist for the
-  full Chapter 5 listings (error taxonomy, rate limiting, catalog schema, audit
-  integrity, and so on).
+- `ch06/examples/` — three templates that validate cleanly: an education dialect
+  test, a non-US / non-English (Hindi-first) variant, and a media role-
+  representation template with aligned reference-distribution keys and localized
+  prompts.
+- `ch06/Ch6_code_fixes.md` — the reviewer-driven design checklist for the full
+  scenario harness (three-arm proxy protocol, itemized clinical safety checks,
+  sample sizes, difficulty-to-CI tiers, and so on).
 
-The recorded distribution is intentionally skewed toward a male default for
-unconstrained prompts, so the scorecard shows an explainable signal. The
-numbers are illustrative, not measured.
+The schema fixes the surface faults in the book listings (harm_type as a list,
+literal block scalars, aligned keys, localized prompts, locale metadata) and
+rejects unknown fields so template typos fail loudly at load time.
 
 ## Tests
 
 ```bash
-pip install pytest pytest-asyncio
+pip install pytest pydantic pyyaml
 pytest -q
 ```
