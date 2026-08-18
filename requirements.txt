@@ -1,0 +1,6 @@
+# The book examples run on top of the FAIRBench library.
+# The Chapter 5 offline demo needs no API keys and no model downloads.
+fairbench-genai>=0.1.0
+
+# For running the tests:
+#   pip install pytest pytest-asyncio
